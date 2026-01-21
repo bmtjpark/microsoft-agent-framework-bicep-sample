@@ -51,24 +51,25 @@
 ## 실행 및 테스트
 
 1.  **환경 변수 생성**:
-    `infra`가 배포된 후, 다음 명령을 실행하여 `src` 폴더에 `.env` 파일을 생성합니다. 이 파일은 Python 노트북에서 리소스에 연결하는 데 사용됩니다.
+    `infra`가 배포된 후, 다음 명령을 실행하여 `src` 폴더에 `.env` 파일을 생성합니다. 이 파일은 Python 노트북 및 스크립트에서 리소스에 연결하는 데 사용됩니다.
     ```pwsh
     azd env get-values > src/.env
     ```
 
 2.  **노트북 실행**:
     `src/chat_test.ipynb` 파일을 열고 셀을 차례로 실행합니다. 첫 번째 셀에서 필요한 Python 패키지(`azure-ai-projects`, `azure-identity` 등)를 설치합니다.
+    아래 Python으로 테스트를 참도하여 환경 구성
 
 3.  **테스트**:
     노트북의 지침에 따라 배포된 에이전트와 대화를 나누고 동작을 확인합니다.
 
-
-3.  **배포 확인**:
+4.  **배포 확인**:
     - [Azure Portal](https://portal.azure.com)로 이동합니다.
     - `rg-{env_name}` 리소스 그룹을 찾습니다.
     - AI Hub, Project 및 모델 배포(`gpt-4o-mini`)가 생성되었는지 확인합니다.
 
 ## Python으로 테스트
+
 
 1.  **Python 가상 환경 (venv) 구성**:
     프로젝트 루트에서 가상 환경을 생성하고 활성화합니다.
@@ -85,7 +86,7 @@
     ```
 
 2.  **환경 변수**:
-    배포 후 Python 스크립트에 필요한 환경 변수를 가져옵니다.
+    배포 후 Python 스크립트 및 노트북에서 사용할 환경 변수를 `.env` 파일로 가져옵니다.
     ```pwsh
     azd env get-values > src/.env
     ```
