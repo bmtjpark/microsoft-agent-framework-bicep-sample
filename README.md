@@ -48,6 +48,21 @@
     - 구독 및 위치를 선택하라는 메시지가 표시됩니다(예: `gpt-4o-mini`를 지원하는 `eastus2`, `swedencentral`, etc. - ensure the region supports `gpt-4o-mini`).
     - `azd`는 `infra/main.bicep`을 컴파일하고 리소스 그룹을 생성한 후 리소스를 배포합니다.
 
+## 실행 및 테스트
+
+1.  **환경 변수 생성**:
+    `infra`가 배포된 후, 다음 명령을 실행하여 `src` 폴더에 `.env` 파일을 생성합니다. 이 파일은 Python 노트북에서 리소스에 연결하는 데 사용됩니다.
+    ```pwsh
+    azd env get-values > src/.env
+    ```
+
+2.  **노트북 실행**:
+    `src/chat_test.ipynb` 파일을 열고 셀을 차례로 실행합니다. 첫 번째 셀에서 필요한 Python 패키지(`azure-ai-projects`, `azure-identity` 등)를 설치합니다.
+
+3.  **테스트**:
+    노트북의 지침에 따라 배포된 에이전트와 대화를 나누고 동작을 확인합니다.
+
+
 3.  **배포 확인**:
     - [Azure Portal](https://portal.azure.com)로 이동합니다.
     - `rg-{env_name}` 리소스 그룹을 찾습니다.
