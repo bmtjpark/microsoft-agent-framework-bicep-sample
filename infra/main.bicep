@@ -119,3 +119,4 @@ output AZURE_RESOURCE_GROUP string = rg.name
 output AZURE_AI_PROJECT_CONNECTION_STRING string = ai.outputs.projectEndpoint
 output AZURE_AI_PROJECT_NAME string = ai.outputs.projectName
 output AZURE_AI_SERVICE_NAME string = ai.outputs.serviceName
+output AZURE_MODEL_DEPLOYMENT_NAME string = 'gpt-4o-mini'
